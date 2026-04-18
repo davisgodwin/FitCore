@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="FitCore — Premium fitness & performance. High-intensity training, wellness, and community. Build your core.">
+  <title>FitCore | Premium Fitness & Performance</title>
+  <!-- Google Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #05080f;
+      color: #eef2ff;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Color Palette: Dark premium + electric blue / neon accents */
+    :root {
+      --dark-bg: #05080f;
+      --card-dark: #0f141f;
+      --neon-blue: #00c3ff;
+      --electric-cyan: #00e5ff;
+      --deep-iron: #1e2a3a;
+      --accent-red: #ff3b3f;
+      --gradient-edge: linear-gradient(135deg, #00c3ff, #0055ff);
+      --shadow-glow: 0 0 15px rgba(0,195,255,0.3);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    h1, h2, h3, .logo-font {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(120deg, #ffffff, var(--neon-blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+    .section-subhead {
+      color: #9aa4bf;
+      margin-bottom: 3rem;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+    .btn-primary {
+      background: var(--gradient-edge);
+      color: white;
+      box-shadow: 0 0 12px rgba(0,195,255,0.5);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.05);
+      box-shadow: 0 0 20px rgba(0,195,255,0.8);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--neon-blue);
+      color: var(--neon-blue);
+    }
+    .btn-outline:hover {
+      background: rgba(0,195,255,0.15);
+      transform: translateY(-3px);
+    }
+
+    /* Sticky Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(5,8,15,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid #1e2a3a;
+      padding: 1rem 0;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      font-family: 'Rajdhani', sans-serif;
+      background: linear-gradient(145deg, #fff, var(--neon-blue));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #eef2ff;
+      transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--neon-blue);
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--neon-blue);
+    }
+
+    /* Hero - High Octane Performance (Moody Grit) */
+    .hero {
+      background: linear-gradient(107deg, rgba(0,0,0,0.85) 0%, rgba(0,20,40,0.7) 100%), url('https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center 20%;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    .hero-content {
+      max-width: 700px;
+    }
+    .hero h1 {
+      font-size: 4.5rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #ccd6f0;
+      margin-bottom: 2rem;
+    }
+    .glow-text {
+      color: var(--neon-blue);
+      text-shadow: 0 0 5px rgba(0,195,255,0.5);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .feature-card {
+      background: var(--card-dark);
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #1e2a3a;
+      transition: 0.3s;
+    }
+    .feature-card i {
+      font-size: 2.8rem;
+      color: var(--neon-blue);
+      margin-bottom: 1rem;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--neon-blue);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Classes / Workouts */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .class-card {
+      background: var(--card-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+    .class-img {
+      height: 200px;
+      background: #16212e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .class-info {
+      padding: 1.5rem;
+    }
+
+    /* Trainer Section */
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .trainer-card {
+      background: var(--card-dark);
+      border-radius: 16px;
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .trainer-img {
+      width: 140px;
+      height: 140px;
+      background: #2c3e50;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    /* Membership / Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .price-card {
+      background: var(--card-dark);
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid #1e2a3a;
+    }
+    .price-card.featured {
+      border: 2px solid var(--neon-blue);
+      transform: scale(1.02);
+    }
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--neon-blue);
+    }
+
+    /* Contact & form */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--card-dark);
+      border: 1px solid #2a3748;
+      padding: 1rem;
+      border-radius: 12px;
+      color: white;
+      margin: 0.5rem 0 1rem;
+    }
+
+    footer {
+      background: #020408;
+      padding: 3rem 0 2rem;
+      border-top: 1px solid #1e2a3a;
+    }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #0a0f18;
+        padding: 1rem;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .container {
+        padding: 0 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+    <div class="logo">FIT<span style="color: #00c3ff;">CORE</span></div>
+    <div class="mobile-menu" id="mobileMenuBtn"><i class="fas fa-dumbbell"></i></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#classes" class="nav-link">Classes</a></li>
+      <li><a href="#trainers" class="nav-link">Trainers</a></li>
+      <li><a href="#membership" class="nav-link">Membership</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero: High-Octane Energy -->
+<section id="home" class="hero">
+  <div class="container hero-content">
+    <h1>UNLOCK YOUR <span class="glow-text">CORE</span> POWER</h1>
+    <p>High-intensity training, elite coaching, and a community built for strength. FitCore — where grit meets precision.</p>
+    <div class="hero-buttons" style="display: flex; gap: 1rem;">
+      <a href="#membership" class="btn btn-primary">Start 7-Day Trial <i class="fas fa-bolt"></i></a>
+      <a href="#contact" class="btn btn-outline">Book a Class</a>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us / Premium Features -->
+<section>
+  <div class="container">
+    <h2>Why FitCore</h2>
+    <div class="features-grid">
+      <div class="feature-card"><i class="fas fa-fire"></i><h3>Elite Equipment</h3><p>Rogue, Technogym, and precision gear.</p></div>
+      <div class="feature-card"><i class="fas fa-chart-line"></i><h3>Performance Tracking</h3><p>AI-driven metrics & progress analytics.</p></div>
+      <div class="feature-card"><i class="fas fa-users"></i><h3>Pro Coaches</h3><p>Certified strength & conditioning experts.</p></div>
+      <div class="feature-card"><i class="fas fa-calendar-week"></i><h3>24/7 Access</h3><p>Train anytime, premium recovery zone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Classes Section -->
+<section id="classes" style="background: #0a0f18;">
+  <div class="container">
+    <h2>Signature Sessions</h2>
+    <div class="classes-grid">
+      <div class="class-card"><div class="class-img"><i class="fas fa-dumbbell fa-3x"></i></div><div class="class-info"><h3>HYBRID STRENGTH</h3><p>Powerlifting + Oly lifts. Build raw power.</p><span>🔥 60 min</span></div></div>
+      <div class="class-card"><div class="class-img"><i class="fas fa-heartbeat fa-3x"></i></div><div class="class-info"><h3>METCON BLAZE</h3><p>High-intensity conditioning, endurance focus.</p><span>⚡ 45 min</span></div></div>
+      <div class="class-card"><div class="class-img"><i class="fas fa-hand-peace fa-3x"></i></div><div class="class-info"><h3>CORE LAB</h3><p>Functional core & mobility science.</p><span>🧘 50 min</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Trainers / Coaches -->
+<section id="trainers">
+  <div class="container">
+    <h2>Elite Coaches</h2>
+    <div class="trainer-grid">
+      <div class="trainer-card"><div class="trainer-img"><i class="fas fa-user-astronaut fa-3x"></i></div><h3>Marcus Velez</h3><p>Head of Strength & Conditioning</p><small>CrossFit Games competitor</small></div>
+      <div class="trainer-card"><div class="trainer-img"><i class="fas fa-female fa-3x"></i></div><h3>Lena Zhao</h3><p>Performance Specialist</p><small>MSc Sports Science</small></div>
+      <div class="trainer-card"><div class="trainer-img"><i class="fas fa-chalkboard-user fa-3x"></i></div><h3>Darius Cole</h3><p>Hybrid Athlete Coach</p><small>Former D1 Athlete</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- Membership Pricing -->
+<section id="membership" style="background: #0a0f18;">
+  <div class="container">
+    <h2>Membership Plans</h2>
+    <div class="pricing-grid">
+      <div class="price-card"><h3>FOUNDATION</h3><div class="price">$69<span style="font-size:1rem;">/mo</span></div><p>Access to gym floor + standard classes</p><a href="#contact" class="btn btn-outline" style="margin-top:1rem;">Join Now</a></div>
+      <div class="price-card featured"><h3>ELITE</h3><div class="price">$99<span style="font-size:1rem;">/mo</span></div><p>Unlimited classes + personal coaching session</p><a href="#contact" class="btn btn-primary" style="margin-top:1rem;">Start Trial</a></div>
+      <div class="price-card"><h3>UNLIMITED PRO</h3><div class="price">$149<span style="font-size:1rem;">/mo</span></div><p>All-access + recovery suite + guest pass</p><a href="#contact" class="btn btn-outline">Become Pro</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials / Urban community -->
+<section>
+  <div class="container">
+    <h2>#FITCOREFAMILY</h2>
+    <div style="display: flex; gap: 1.5rem; overflow-x: auto; padding: 1rem 0;">
+      <div class="feature-card" style="min-width:280px;"><i class="fas fa-quote-left" style="color:var(--neon-blue);"></i><p>"FitCore changed my life – the energy and coaching are unmatched."</p><h4>— Jamie S.</h4></div>
+      <div class="feature-card" style="min-width:280px;"><i class="fas fa-quote-left"></i><p>"Best decision for my performance. State-of-the-art equipment."</p><h4>— Terrence K.</h4></div>
+      <div class="feature-card" style="min-width:280px;"><i class="fas fa-quote-left"></i><p>"Incredible community, real results. Elite coaching."</p><h4>— Samantha R.</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact + Booking -->
+<section id="contact">
+  <div class="container">
+    <h2>Reserve Your Spot</h2>
+    <div class="contact-grid">
+      <div style="flex:2;">
+        <form id="bookingForm">
+          <input type="text" placeholder="Full Name" required>
+          <input type="email" placeholder="Email" required>
+          <input type="tel" placeholder="Phone">
+          <select><option>Select Class</option><option>Hybrid Strength</option><option>Metcon Blaze</option><option>Core Lab</option></select>
+          <input type="date" id="classDate">
+          <button type="submit" class="btn btn-primary" style="width:100%">Book Free Trial <i class="fas fa-arrow-right"></i></button>
+        </form>
+      </div>
+      <div style="flex:1; background: var(--card-dark); padding: 1.5rem; border-radius: 20px;">
+        <h3>📍 FitCore Hub</h3><p>88 Athletic Ave, Brooklyn, NY 11205</p><p><i class="fab fa-whatsapp" style="color:#25D366;"></i> +1 (212) 555 9900</p><p><i class="fas fa-clock"></i> Open 24/7 for members</p>
+        <iframe width="100%" height="150" style="border-radius: 12px;" loading="lazy" src="https://maps.google.com/maps?q=88%20Athletic%20Ave%20Brooklyn&t=&z=14&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;">
+      <div><div class="logo">FIT<span style="color:#00c3ff;">CORE</span></div><p>Train with purpose.</p></div>
+      <div><a href="#" style="color:#9aa4bf; margin-right:1rem;">Instagram</a><a href="#" style="color:#9aa4bf; margin-right:1rem;">YouTube</a><a href="#">TikTok</a></div>
+      <div><input type="email" id="newsEmail" placeholder="Join newsletter" style="background:#1e293b;"><button id="subscribeNews" style="background:var(--neon-blue); border:none; padding:0.5rem 1rem;">Subscribe</button></div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">© 2025 FitCore — Unleash your core potential.</div>
+  </div>
+</footer>
+
+<!-- WhatsApp quick integration -->
+<a href="https://wa.me/12125559900?text=I'm%20interested%20in%20FitCore%20membership" class="whatsapp-chat" style="position:fixed; bottom:2rem; right:2rem; background:#25D366; width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; z-index:99;"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  // Mobile menu
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinksEl = document.getElementById('navLinks');
+  mobileBtn.addEventListener('click', () => navLinksEl.classList.toggle('active'));
+
+  // Active link highlight
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 100;
+      if (pageYOffset >= top) current = section.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+    });
+  });
+
+  // Booking form submission
+  const bookingForm = document.getElementById('bookingForm');
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert(`🔥 Thank you! Your trial class is reserved. A FitCore coach will confirm within 2 hours.`);
+      bookingForm.reset();
+    });
+  }
+
+  // Newsletter subscription
+  const subscribeNews = document.getElementById('subscribeNews');
+  if (subscribeNews) {
+    subscribeNews.addEventListener('click', () => {
+      const email = document.getElementById('newsEmail').value;
+      if (email && email.includes('@')) alert(`Subscribed! ${email} gets weekly training tips.`);
+      else alert('Please enter valid email.');
+    });
+  }
+
+  // Scroll reveal
+  const revealItems = document.querySelectorAll('.feature-card, .class-card, .trainer-card, .price-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+  }, { threshold: 0.1 });
+  revealItems.forEach(el => { el.classList.add('reveal'); observer.observe(el); });
+
+  // Animated count for stats (optional visual but add mini)
+  console.log("FitCore ready — ignite your core.");
+</script>
+</body>
+</html>
